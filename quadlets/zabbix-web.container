@@ -1,0 +1,19 @@
+[Unit]
+Description=Zabbix Web Frontend (Nginx + PostgreSQL)
+After=zabbix-server.service
+Requires=zabbix-server.service
+
+[Container]
+Image=docker.io/zabbix/zabbix-web-nginx-pgsql:alpine-7.4-latest
+ContainerName=zabbix-web
+Network=zabbix.network
+EnvironmentFile=/opt/zabbix/zabbix.env
+PublishPort=8080:8080
+Memory=512M
+
+[Service]
+Restart=always
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

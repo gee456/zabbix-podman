@@ -1,0 +1,19 @@
+[Unit]
+Description=Zabbix Server (PostgreSQL)
+After=zabbix-postgres.service
+Requires=zabbix-postgres.service
+
+[Container]
+Image=docker.io/zabbix/zabbix-server-pgsql:alpine-7.4-latest
+ContainerName=zabbix-server
+Network=zabbix.network
+EnvironmentFile=/opt/zabbix/zabbix.env
+PublishPort=10051:10051
+Memory=1G
+
+[Service]
+Restart=always
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target
