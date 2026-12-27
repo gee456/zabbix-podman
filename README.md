@@ -10,6 +10,7 @@ Rootful Podman Quadlet deployment for Zabbix 7.4 (PostgreSQL 16, Zabbix Server, 
 - `quadlets/zabbix-web.container` — Zabbix Web Frontend (`zabbix-web-nginx-pgsql:alpine-7.4-latest`), port `8080`, 512M memory limit
 - `zabbix.env.example` — Template for `/opt/zabbix/zabbix.env`
 - `install.sh` — Installs directories, env file, Quadlet units, reloads systemd, starts the stack, and opens `firewalld` ports
+- `install-agent2.sh` — Installs `zabbix-agent2` on AlmaLinux, Oracle Linux, or Ubuntu and points it to `zabbix01.iqpc.local`
 - `uninstall.sh` — Stops services, removes Quadlet units, removes `firewalld` rules (preserves `/opt/zabbix` unless `--purge` is passed)
 
 ## Quick Start
@@ -35,6 +36,21 @@ Open `http://<your-server-ip>:8080` in your browser and sign in with:
 - **Password:** `zabbix`
 
 Change the default password immediately under **Users → Users → Admin**.
+
+## Install Zabbix Agent 2 on Hosts
+
+To install `zabbix-agent2` (7.4) on AlmaLinux, Oracle Linux, or Ubuntu and point it to `zabbix01.iqpc.local`:
+
+```bash
+chmod +x install-agent2.sh
+sudo ./install-agent2.sh
+```
+
+Override defaults with flags if needed (run `./install-agent2.sh --help` for all options):
+
+```bash
+sudo ./install-agent2.sh --server zabbix01.iqpc.local --hostname my-host.iqpc.local
+```
 
 ## Uninstall
 

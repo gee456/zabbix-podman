@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.0] - 2026-12-26
+
+### Added
+- `install-agent2.sh` — Multi-distro installer for `zabbix-agent2` (7.4 by default) supporting:
+  - **AlmaLinux** (`release/alma/<major>/...`) via `dnf`/`yum`
+  - **Oracle Linux** (`release/oracle/<major>/...`) via `dnf`/`yum`
+  - **Ubuntu** (`release/ubuntu/pool/main/z/zabbix-release/...`) via `dpkg` + `apt-get`
+- Configures `Server`, `ServerActive`, and `Hostname` in `/etc/zabbix/zabbix_agent2.conf` (defaulting to `zabbix01.iqpc.local`, backing up the original config to `.bak`).
+- Opens port `10050/tcp` in `firewalld` or `ufw` if active (skippable with `--no-firewall`).
+- Enables and restarts `zabbix-agent2`.
+- Supports `--server`, `--hostname`, `--version`, `--no-firewall`, and `--help` flags.
+- Excludes `zabbix*` from `/etc/yum.repos.d/epel.repo` on RHEL-family hosts if EPEL is present.
+- Updated `README.md` with `install-agent2.sh` usage.
+
 ## [0.1.0] - 2026-12-26
 
 Initial setup of the rootful Podman Quadlet stack for Zabbix 7.4 on AlmaLinux 10, based on `setup-notes.md`.
